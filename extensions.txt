@@ -1,0 +1,10 @@
+# Declarative extensions / plugins / MCP packages across agents
+# Format: <agent>:<package-or-repo>
+# Supported prefixes: pi, claude, codex, antigravity, npm
+# Remove a line and run ./update.sh to uninstall it.
+
+# Examples (uncomment to enable):
+# pi:pi-localllm-provider
+# claude:@modelcontextprotocol/server-filesystem
+# codex:github:openai/codex-plugins
+# antigravity:my-org/antigravity-plugin

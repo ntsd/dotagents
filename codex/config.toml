@@ -1,0 +1,9 @@
+# Default Codex CLI configuration (~/.codex/config.toml)
+# Override per machine with codex/config.custom.toml
+
+model_provider = "local"
+
+[model_providers.local]
+name = "Local OpenAI-compatible"
+base_url = "http://localhost:8000/v1"
+wire_api = "responses"

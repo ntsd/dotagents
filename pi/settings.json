@@ -1,0 +1,5 @@
+{
+  "defaultProvider": "local",
+  "defaultModel": "your-local-model-id",
+  "packages": []
+}

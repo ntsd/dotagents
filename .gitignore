@@ -1,0 +1,9 @@
+# Machine-specific / private overrides
+*.custom
+*.custom.*
+custom/
+.custom/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
