@@ -1,4 +1,2 @@
 # Public skills managed via `bunx skills` / `npx skills`
 # One repo per line. Remove a line and run ./update.sh to uninstall it globally.
-badlogic/pi-skills
-vercel-labs/agent-skills
