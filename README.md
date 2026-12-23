@@ -26,6 +26,10 @@ bash ~/dotagents/update.sh
 
 ## Updating & Syncing
 
+Run `./pull.sh` **before the first sync** to capture existing installations (requires `jq`). It appends missing entries to `skills.custom.txt` and `extensions.custom.txt`, preserving comments and skipping entries already in either list. It does not install or remove anything.
+
+It reads skill repositories from `~/.agents/.skill-lock.json`, Pi packages, Claude user plugins, Codex `[plugins."…"]` sections, Antigravity CLI extensions, and global Bun/npm packages (excluding npm itself and Corepack from npm). Review the lists before syncing: skill imports cover whole repositories, and global packages may include unrelated tools. Untracked skill folders and entries containing whitespace or `#` are not imported.
+
 Run `update.sh` anytime to pull repo changes, re-link configs, add/remove public skills and extensions, update existing skills, and run `pi update`:
 
 ```bash

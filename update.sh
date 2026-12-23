@@ -110,10 +110,16 @@ DESIRED_EXTS="$(mktemp)"
 CURRENT_EXTS="$(mktemp)"
 trap 'rm -f "$DESIRED_SKILLS" "$CURRENT_SKILLS" "$DESIRED_EXTS" "$CURRENT_EXTS"' EXIT
 
-{
-  [ -f "$SKILLS_FILE" ] && cat "$SKILLS_FILE"
-  [ -f "$SKILLS_CUSTOM_FILE" ] && cat "$SKILLS_CUSTOM_FILE"
-} | sed 's/#.*//' | tr -d '[:space:]' | sed '/^$/d' | sort -u > "$DESIRED_SKILLS"
+read_list() {
+  local file
+  for file in "$@"; do
+    if [ -f "$file" ]; then
+      awk '{ sub(/#.*/, ""); gsub(/[[:space:]]/, "") } NF' "$file"
+    fi
+  done | sort -u
+}
+
+read_list "$SKILLS_FILE" "$SKILLS_CUSTOM_FILE" > "$DESIRED_SKILLS"
 
 sort -u "$SKILLS_STATE_FILE" > "$CURRENT_SKILLS"
 
@@ -132,10 +138,7 @@ done
 cp "$DESIRED_SKILLS" "$SKILLS_STATE_FILE"
 
 echo "==> 4. Syncing extensions/plugins (extensions.txt + extensions.custom.txt)..."
-{
-  [ -f "$EXT_FILE" ] && cat "$EXT_FILE"
-  [ -f "$EXT_CUSTOM_FILE" ] && cat "$EXT_CUSTOM_FILE"
-} | sed 's/#.*//' | tr -d '[:space:]' | sed '/^$/d' | sort -u > "$DESIRED_EXTS"
+read_list "$EXT_FILE" "$EXT_CUSTOM_FILE" > "$DESIRED_EXTS"
 
 sort -u "$EXT_STATE_FILE" > "$CURRENT_EXTS"
 
@@ -194,6 +197,7 @@ manage_ext() {
       echo "  (unknown extension target: $kind)"
       ;;
   esac
+  return 0
 }
 
 comm -23 "$CURRENT_EXTS" "$DESIRED_EXTS" | while read -r removed; do
